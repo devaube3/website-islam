@@ -1,11 +1,8 @@
-const CACHE_NAME = 'lenterahati-download-pwa-v10';
+const CACHE_NAME = 'lenterahati-download-pwa-v11';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=10',
-  './css/styles.css?v=10',
-  './js/i18n.js?v=10',
-  './js/app.js?v=10',
+  './manifest.json',
   './assets/icons/favicon.ico',
   './assets/icons/logo192.png',
   './assets/icons/logo512.png',
@@ -14,25 +11,18 @@ const SHELL_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(SHELL_ASSETS).catch(() => {});
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS).catch(() => {}))
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-          return Promise.resolve();
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : Promise.resolve()))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -42,7 +32,11 @@ self.addEventListener('fetch', (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  if (reqUrl.pathname.endsWith('.apk') || reqUrl.pathname.includes('/downloads/') || reqUrl.pathname.includes('/app/')) {
+  if (
+    reqUrl.pathname.endsWith('.apk') ||
+    reqUrl.pathname.includes('/downloads/') ||
+    reqUrl.pathname.includes('/app/')
+  ) {
     return;
   }
 
@@ -59,14 +53,14 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       })
-      .catch(() => {
-        return caches.match(event.request).then((cached) => {
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html').then((idx) => idx || caches.match('./'));
           }
           return undefined;
-        });
-      })
+        })
+      )
   );
 });

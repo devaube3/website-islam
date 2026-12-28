@@ -1,73 +1,33 @@
-# LenteraHati — Download Portal (Static PWA)
+# LenteraHati Website & Download Portal
 
-Static Progressive Web App distribution portal for **LenteraHati** (`By PT. Aube Tera Indonesia`).  
-Ready to upload directly to any Nginx static VPS directory without Node.js, npm, or Docker on the server.
+Official LenteraHati landing page, APK download hub, and Web PWA portal built with Next.js (`output: "export"`).
 
-## Folder Structure
-
-```text
-lenterahati-download-pwa/
-├── index.html
-├── manifest.json
-├── sw.js
-├── README.md
-├── assets/
-│   └── icons/
-│       ├── favicon.ico
-│       ├── logo192.png
-│       └── logo512.png
-├── css/
-│   └── styles.css
-├── downloads/
-│   └── LenteraHati-Release.apk
-└── js/
-    ├── app.js
-    ├── i18n.js
-    └── qr.js
-```
-
-## Updating Web App PWA Link
-
-Open `js/app.js` and update `APP_CONFIG.webPwaUrl` to your permanent HTTPS web app URL before uploading to production.
-
-## Local Preview
+## Development
 
 ```bash
-python3 -m http.server 4174
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:4174` in your browser.
+Open `http://localhost:3000`.
 
-## Nginx Production Configuration (VPS)
+## Production Static Export
 
-```nginx
-server {
-    listen 443 ssl http2;
-    server_name download.lenterahati.com;
+For root domain hosting:
 
-    root /var/www/lenterahati-download-pwa;
-    index index.html;
-
-    types {
-        application/vnd.android.package-archive apk;
-        application/manifest+json json webmanifest;
-    }
-
-    location = /sw.js {
-        add_header Cache-Control "no-cache, no-store, must-revalidate";
-    }
-
-    location = /manifest.json {
-        add_header Cache-Control "no-cache, no-store, must-revalidate";
-    }
-
-    location /downloads/ {
-        add_header Content-Disposition "attachment";
-        add_header Cache-Control "public, max-age=3600";
-    }
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-}
+```bash
+npm run build
 ```
+
+For GitHub Pages subpath (`/website-islam`):
+
+```bash
+npm run build:gh
+```
+
+The exported static output is generated in `out/` and includes:
+
+- `out/index.html` — Multi-language Next.js portal (`id`, `en`, `ar` RTL, `ja`)
+- `out/downloads/LenteraHati-Release.apk` — Signed Android release APK (`v1.2.1`)
+- `out/app/` — Standalone LenteraHati Web PWA
+- `out/manifest.json` & `out/sw.js` — Installable portal PWA assets

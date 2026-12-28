@@ -1436,3 +1436,35 @@ body {
   font-size: 0.82rem;
   color: #A7F3D0;
 }
+
+.app-quran-ar {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: var(--emerald-950);
+  text-align: right;
+  direction: rtl;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.app-bookmark-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+.app-compass-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+  text-align: center;
+}

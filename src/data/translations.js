@@ -1,9 +1,6 @@
-(function (global) {
-  'use strict';
+const STORAGE_KEY = 'lenterahati_dl_lang_v1';
 
-  var STORAGE_KEY = 'lenterahati_dl_lang_v1';
-
-  var TRANSLATIONS = {
+export const TRANSLATIONS = {
     id: {
       pageTitle: 'LenteraHati — Aplikasi Ibadah Muslim & Portal Unduhan Resmi',
       publisher: 'By PT. Aube Tera Indonesia',
@@ -671,36 +668,28 @@
     }
   };
 
-  function getInitialLanguage() {
-    try {
-      var saved = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
-      if (saved && TRANSLATIONS[saved]) return saved;
-    } catch (e) {}
-    var navLang = (global.navigator && global.navigator.language || 'id').toLowerCase();
-    if (navLang.startsWith('ja')) return 'ja';
-    if (navLang.startsWith('ar')) return 'ar';
-    if (navLang.startsWith('en')) return 'en';
-    return 'id';
-  }
+export function getInitialLanguage() {
+  try {
+    const saved = typeof window !== 'undefined' && window.localStorage && window.localStorage.getItem(STORAGE_KEY);
+    if (saved && TRANSLATIONS[saved]) return saved;
+  } catch (e) {}
+  const navLang = (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'id').toLowerCase();
+  if (navLang.startsWith('ja')) return 'ja';
+  if (navLang.startsWith('ar')) return 'ar';
+  if (navLang.startsWith('en')) return 'en';
+  return 'id';
+}
 
-  function saveLanguage(lang) {
-    if (!TRANSLATIONS[lang]) return 'id';
-    try {
-      if (global.localStorage) {
-        global.localStorage.setItem(STORAGE_KEY, lang);
-      }
-    } catch (e) {}
-    return lang;
-  }
+export function saveLanguage(lang) {
+  if (!TRANSLATIONS[lang]) return 'id';
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    }
+  } catch (e) {}
+  return lang;
+}
 
-  function getDict(lang) {
-    return TRANSLATIONS[lang] || TRANSLATIONS.id;
-  }
-
-  global.LenteraI18n = {
-    TRANSLATIONS: TRANSLATIONS,
-    getInitialLanguage: getInitialLanguage,
-    saveLanguage: saveLanguage,
-    getDict: getDict
-  };
-})(window);
+export function getDict(lang) {
+  return TRANSLATIONS[lang] || TRANSLATIONS.id;
+}

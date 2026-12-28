@@ -1,0 +1,16 @@
+{
+  "name": "lenterahati-website",
+  "version": "1.2.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:gh": "NEXT_PUBLIC_BASE_PATH=/website-islam next build",
+    "start": "npx serve out"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
