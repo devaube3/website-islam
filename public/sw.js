@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lenterahati-download-pwa-v11';
+const CACHE_NAME = 'lenterahati-download-pwa-v12';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -34,6 +34,7 @@ self.addEventListener('fetch', (event) => {
 
   if (
     reqUrl.pathname.endsWith('.apk') ||
+    reqUrl.pathname.endsWith('.ipa') ||
     reqUrl.pathname.includes('/downloads/') ||
     reqUrl.pathname.includes('/app/')
   ) {

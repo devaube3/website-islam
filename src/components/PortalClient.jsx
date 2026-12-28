@@ -34,6 +34,7 @@ export default function PortalClient() {
 
   const dict = getDict(lang);
   const apkHref = withBasePath('/downloads/LenteraHati-Release.apk');
+  const ipaHref = withBasePath('/downloads/LenteraHati-Release.ipa');
   const webPwaHref = withBasePath('/app/');
   const logoSrc = withBasePath('/assets/icons/logo.svg');
   const swPath = withBasePath('/sw.js');
@@ -185,10 +186,15 @@ export default function PortalClient() {
                   </svg>
                   <span>{dict.btnDownloadApk}</span>
                 </a>
+                <a className="btn btn-gold" href={ipaHref} download="LenteraHati-Release.ipa">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
+                  </svg>
+                  <span>{dict.btnDownloadIpa}</span>
+                </a>
                 <a className="btn btn-white" href={webPwaHref} target="_blank" rel="noopener noreferrer">
                   {dict.btnOpenWebPwa}
                 </a>
-                <span className="hero-soon-pill">{dict.btnIosSoonShort}</span>
               </div>
 
               <div className="btn-subtext">
@@ -321,15 +327,15 @@ export default function PortalClient() {
                 </a>
               </article>
 
-              <article className="dl-card soon-card">
+              <article className="dl-card">
                 <div>
-                  <div className="dl-tag soon">{dict.cardIosTag}</div>
+                  <div className="dl-tag">{dict.cardIosTag}</div>
                   <h3 className="dl-title">{dict.cardIosTitle}</h3>
                   <p className="dl-desc">{dict.cardIosDesc}</p>
                 </div>
-                <button type="button" className="btn btn-disabled" disabled aria-disabled="true">
+                <a className="btn btn-emerald" href={ipaHref} download="LenteraHati-Release.ipa">
                   {dict.cardIosBtn}
-                </button>
+                </a>
               </article>
 
               <article className="dl-card">
@@ -421,7 +427,9 @@ export default function PortalClient() {
                 <li>
                   <a href={apkHref} download="LenteraHati-Release.apk">{dict.footerApkLabel}</a>
                 </li>
-                <li style={{ color: '#FDE68A' }}>{dict.footerIosSoonLabel}</li>
+                <li>
+                  <a href={ipaHref} download="LenteraHati-Release.ipa">{dict.footerIpaLabel}</a>
+                </li>
                 <li>
                   <a href={webPwaHref} target="_blank" rel="noopener noreferrer">{dict.footerPwaLabel}</a>
                 </li>
