@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lenterahati-download-pwa-v12';
+const CACHE_NAME = 'lenterahati-download-pwa-v13';
 const SHELL_ASSETS = [
   './',
   './index.html',
