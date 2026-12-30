@@ -1,5 +1,5 @@
 // Service Worker for Lentera Hati PWA (Offline Caching)
-const CACHE_NAME = 'lentera-hati-pwa-v3';
+const CACHE_NAME = 'lentera-hati-pwa-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
