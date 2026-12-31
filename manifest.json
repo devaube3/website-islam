@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "short_name": "LenteraHati",
+  "name": "LenteraHati — Aplikasi Web Resmi",
+  "description": "Portal resmi aplikasi web LenteraHati by PT. Aube Tera Indonesia.",
+  "icons": [
+    {
+      "src": "./assets/icons/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "./assets/icons/logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icons/logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "theme_color": "#064E3B",
+  "background_color": "#F8F5EB",
+  "orientation": "portrait-primary",
+  "categories": ["utilities", "lifestyle", "education"]
+}
