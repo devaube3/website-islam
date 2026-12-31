@@ -2,7 +2,7 @@ import './globals.css';
 import { withBasePath } from '../lib/paths';
 
 export const metadata = {
-  title: 'LenteraHati — Aplikasi Ibadah Muslim & Portal Unduhan Resmi',
+  title: 'LenteraHati — Aplikasi Ibadah Muslim Digital',
   description:
     "LenteraHati — Aplikasi Ibadah Muslim Digital: Jadwal Sholat, Adzan Otomatis, Al-Qur'an 114 Surah, Kompas Kiblat AR, 432 Hadis, 30 Panduan Sholat, Yasin/Tahlil & Tabungan Makkah.",
   manifest: withBasePath('/manifest.json'),

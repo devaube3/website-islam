@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "short_name": "LenteraHati DL",
-  "name": "LenteraHati — Download Center",
-  "description": "Portal unduhan resmi aplikasi LenteraHati (APK Android & Web App PWA) by PT. Aube Tera Indonesia.",
+  "short_name": "LenteraHati",
+  "name": "LenteraHati — Aplikasi Web Resmi",
+  "description": "Portal resmi aplikasi web LenteraHati by PT. Aube Tera Indonesia.",
   "icons": [
     {
       "src": "./assets/icons/favicon.ico",

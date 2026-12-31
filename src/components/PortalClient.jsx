@@ -33,9 +33,7 @@ export default function PortalClient() {
   const [isInstalled, setIsInstalled] = useState(false);
 
   const dict = getDict(lang);
-  const apkHref = withBasePath('/downloads/LenteraHati-Release.apk');
-  const ipaHref = withBasePath('/downloads/LenteraHati-Release.ipa');
-  const webPwaHref = withBasePath('/app/');
+  const webAppHref = withBasePath('/app/');
   const logoSrc = withBasePath('/assets/icons/logo.svg');
   const swPath = withBasePath('/sw.js');
   const swScope = withBasePath('/');
@@ -143,8 +141,8 @@ export default function PortalClient() {
                 <option value="ja">日本語</option>
               </select>
             </div>
-            <a className="nav-cta" href={apkHref} download="LenteraHati-Release.apk">
-              {dict.navCtaApk}
+            <a className="nav-cta" href={webAppHref} target="_blank" rel="noopener noreferrer">
+              {dict.navCtaApp}
             </a>
           </div>
         </div>
@@ -180,25 +178,21 @@ export default function PortalClient() {
               <p className="hero-lead">{dict.heroSubtitle}</p>
 
               <div className="hero-cta-row">
-                <a className="btn btn-emerald" href={apkHref} download="LenteraHati-Release.apk">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
-                  </svg>
-                  <span>{dict.btnDownloadApk}</span>
+                <a className="btn btn-emerald" href={webAppHref} target="_blank" rel="noopener noreferrer">
+                  <span>{dict.btnOpenWebApp}</span>
                 </a>
-                <a className="btn btn-gold" href={ipaHref} download="LenteraHati-Release.ipa">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
-                  </svg>
-                  <span>{dict.btnDownloadIpa}</span>
-                </a>
-                <a className="btn btn-white" href={webPwaHref} target="_blank" rel="noopener noreferrer">
-                  {dict.btnOpenWebPwa}
-                </a>
+                <button
+                  type="button"
+                  className="btn btn-white"
+                  disabled={isInstalled}
+                  onClick={handleInstallPortal}
+                >
+                  {isInstalled ? dict.btnInstalled : dict.btnInstallPortal}
+                </button>
               </div>
 
               <div className="btn-subtext">
-                {dict.btnDownloadMeta} • {platformNote}
+                {dict.btnAppMeta} • {platformNote}
               </div>
 
               <div className="hero-stats">
@@ -318,35 +312,13 @@ export default function PortalClient() {
             <div className="download-grid">
               <article className="dl-card featured">
                 <div>
-                  <div className="dl-tag">{dict.cardApkTag}</div>
-                  <h3 className="dl-title">{dict.cardApkTitle}</h3>
-                  <p className="dl-desc">{dict.cardApkDesc}</p>
-                </div>
-                <a className="btn btn-gold" href={apkHref} download="LenteraHati-Release.apk">
-                  {dict.btnDownloadApk}
-                </a>
-              </article>
-
-              <article className="dl-card">
-                <div>
-                  <div className="dl-tag">{dict.cardIosTag}</div>
-                  <h3 className="dl-title">{dict.cardIosTitle}</h3>
-                  <p className="dl-desc">{dict.cardIosDesc}</p>
-                </div>
-                <a className="btn btn-emerald" href={ipaHref} download="LenteraHati-Release.ipa">
-                  {dict.cardIosBtn}
-                </a>
-              </article>
-
-              <article className="dl-card">
-                <div>
-                  <div className="dl-tag">{dict.cardPwaTag}</div>
-                  <h3 className="dl-title">{dict.cardPwaTitle}</h3>
-                  <p className="dl-desc">{dict.cardPwaDesc}</p>
+                  <div className="dl-tag">{dict.cardAppTag}</div>
+                  <h3 className="dl-title">{dict.cardAppTitle}</h3>
+                  <p className="dl-desc">{dict.cardAppDesc}</p>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  <a className="btn btn-emerald" href={webPwaHref} target="_blank" rel="noopener noreferrer">
-                    {dict.btnOpenWebPwa}
+                  <a className="btn btn-gold" href={webAppHref} target="_blank" rel="noopener noreferrer">
+                    {dict.btnOpenWebApp}
                   </a>
                   <button
                     id="btnInstallPortal"
@@ -425,13 +397,7 @@ export default function PortalClient() {
               <div className="footer-col-title">{dict.footerColPlatform}</div>
               <ul className="footer-links">
                 <li>
-                  <a href={apkHref} download="LenteraHati-Release.apk">{dict.footerApkLabel}</a>
-                </li>
-                <li>
-                  <a href={ipaHref} download="LenteraHati-Release.ipa">{dict.footerIpaLabel}</a>
-                </li>
-                <li>
-                  <a href={webPwaHref} target="_blank" rel="noopener noreferrer">{dict.footerPwaLabel}</a>
+                  <a href={webAppHref} target="_blank" rel="noopener noreferrer">{dict.footerAppLabel}</a>
                 </li>
               </ul>
             </div>
